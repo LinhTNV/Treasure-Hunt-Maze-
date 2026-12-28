@@ -1,3 +1,6 @@
+/* Original UART display module: Connor Meng (CpE 3150, Fall 2026). */
+
+
 #define F_CPU 16000000UL
 
 #include <avr/io.h>
@@ -20,8 +23,8 @@ static void UART_init(void)
 
 static void UART_write(char data)
 {
-    while (!(UCSR1A & (1 << 5)));
-    UDR1 = data;
+	while (!(UCSR1A & (1 << 5)));
+	UDR1 = data;
 }
 
 static void UART_print(const char *str)
@@ -112,7 +115,9 @@ void displayMaze(const GameData *data, int remainingSeconds)
     uint8_t row;
     uint8_t col;
 
-    UART_print("\nDifficulty: ");
+    UART_print("\033[2J\033[H");
+    UART_print("===== TREASURE HUNT =====\n");
+    UART_print("Difficulty: ");
 
     switch (data->difficulty)
     {
@@ -202,9 +207,11 @@ void displayDifficultyMenu(void)
 
 void displayTime(int remainingSeconds)
 {
+    UART_print("\033[s\033[3;1H\033[2K");
     UART_print("Time remaining: ");
     UART_printNumber((uint16_t)remainingSeconds);
-    UART_print(" seconds\n");
+    UART_print(" seconds");
+    UART_print("\033[u");
 }
 
 void displayHighScore(const uint16_t scores[3])

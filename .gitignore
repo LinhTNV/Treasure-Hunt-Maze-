@@ -1,0 +1,12 @@
+.vs/
+[Dd]ebug/
+[Rr]elease/
+*.atsuo
+*.o
+*.d
+*.elf
+*.hex
+*.eep
+*.lss
+*.map
+*.srec

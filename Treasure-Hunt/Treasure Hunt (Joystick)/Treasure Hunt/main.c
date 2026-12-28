@@ -1,7 +1,6 @@
 
 #include <avr/io.h>
 #include <avr/interrupt.h>
-#include <util/atomic.h>
 #include <stdint.h>
 
 #include "game.h"
@@ -76,22 +75,22 @@ static void playGame(void)
         uint8_t moved = 0;
         int remaining;
 
-        ATOMIC_BLOCK(ATOMIC_RESTORESTATE)
+        cli();
+        remaining = getRemainingTime();
+
+        if (remaining <= 0)
         {
-            remaining = getRemainingTime();
-
-            if (remaining <= 0)
-            {
-                endGameLoss();
-            }
-            else if (direction != DIR_NONE)
-            {
-                moved = movePlayer(direction);
-
-                if (game.state == WIN)
-                    stopTimer();
-            }
+            endGameLoss();
         }
+        else if (direction != DIR_NONE)
+        {
+            moved = movePlayer(direction);
+
+            if (game.state == WIN)
+                stopTimer();
+        }
+
+        sei();
 
         if (game.state != PLAYING)
             break;

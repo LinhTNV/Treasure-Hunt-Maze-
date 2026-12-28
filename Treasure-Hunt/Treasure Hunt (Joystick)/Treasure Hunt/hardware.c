@@ -14,16 +14,13 @@
 #define SW_PORT       PORTA
 #define SW_DDR        DDRA
 #define SW_SHIFT      4
-#define SW_ACTIVE_LOW 1
 
 #define LED_PORT      PORTB
 #define LED_DDR       DDRB
-#define LED_ACTIVE_LOW 1
 
 #define BUZ_PORT      PORTD
 #define BUZ_DDR       DDRD
 #define BUZ_BIT       7
-#define BUZ_PASSIVE   1
 
 #define CENTER  512
 #define TRIGGER 250
@@ -37,9 +34,7 @@
 
 static void setLEDs(uint8_t mask)
 {
-#if LED_ACTIVE_LOW
-    mask = ~mask;
-#endif
+    mask = ~mask; // LEDs are active-low.
     LED_PORT = (LED_PORT & 0xF0) | (mask & 0x0F);
 }
 
@@ -50,17 +45,11 @@ static void waitMs(uint16_t ms)
 
 static void beep(uint16_t halfUs, uint16_t ms)
 {
-#if BUZ_PASSIVE
     uint32_t toggles = (uint32_t)ms * 1000 / halfUs;
     while (toggles--) {
         BUZ_PORT ^= (1 << BUZ_BIT);
         for (uint16_t t = 0; t < halfUs; t += 10) _delay_us(10);
     }
-#else
-    (void)halfUs;
-    BUZ_PORT |= (1 << BUZ_BIT);
-    waitMs(ms);
-#endif
     BUZ_PORT &= ~(1 << BUZ_BIT);
 }
 
@@ -70,9 +59,7 @@ void initHardware(void)
     PORTA &= ~((1 << X_CH) | (1 << Y_CH));
 
     SW_DDR &= ~(0x0F << SW_SHIFT);
-#if SW_ACTIVE_LOW
     SW_PORT |= (0x0F << SW_SHIFT);
-#endif
 
     LED_DDR |= 0x0F;
     setLEDs(0);
@@ -108,10 +95,7 @@ Direction readJoystick(void)
 
 static uint8_t rawSwitches(void)
 {
-    uint8_t v = SW_PIN;
-#if SW_ACTIVE_LOW
-    v = ~v;
-#endif
+    uint8_t v = ~SW_PIN; // Switches are active-low.
     return (v >> SW_SHIFT) & 0x0F;
 }
 

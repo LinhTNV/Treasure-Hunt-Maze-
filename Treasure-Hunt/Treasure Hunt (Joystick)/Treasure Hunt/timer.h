@@ -1,10 +1,11 @@
-
 #ifndef TIMER_H
 #define TIMER_H
 
+#include <stdint.h>
+
 void initTimer(void);
-void startTimer(int seconds);
+void startTimer(uint8_t seconds);
 void stopTimer(void);
-int getRemainingTime(void);
+uint8_t getRemainingTime(void);
 
 #endif

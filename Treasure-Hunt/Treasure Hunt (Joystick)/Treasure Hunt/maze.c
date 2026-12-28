@@ -1,7 +1,6 @@
 #include "maze.h"
-#include <avr/pgmspace.h>
 
-const uint8_t maze_data[MAZE_HEIGHT][MAZE_BYTES_PER_ROW] PROGMEM = {
+const uint8_t maze_data[MAZE_HEIGHT][MAZE_BYTES_PER_ROW] = {
     {0xFF, 0xFF},
     {0xBB, 0x11},
     {0x8A, 0x75},
@@ -28,7 +27,7 @@ uint8_t isWall(uint8_t row, uint8_t col)
     uint8_t byteIndex = col / 8;
     uint8_t bitIndex = 7 - (col % 8);
 
-    uint8_t value = pgm_read_byte(&maze_data[row][byteIndex]);
+    uint8_t value = maze_data[row][byteIndex];
 
     return (value >> bitIndex) & 1;
 }

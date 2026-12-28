@@ -1,16 +1,3 @@
-
-/*******************************************************************************
-
-| PROJ: Final Project
-
-| DESC: Displays current game state over UART
-
-| AUTH: Connor Meng
-
-| INFO: CpE3150, Fall 2026
-
-*******************************************************************************/
-
 #define F_CPU 16000000UL
 
 #include <avr/io.h>
@@ -27,13 +14,13 @@ static void UART_init(void)
     UBRR1L = (uint8_t)UART_UBRR;
 
     UCSR1A = 0;
-    UCSR1B = (1 << RXEN1) | (1 << TXEN1);
-    UCSR1C = (1 << UCSZ11) | (1 << UCSZ10);
+    UCSR1B = (1 << 4) | (1 << 3);
+    UCSR1C = (1 << 2) | (1 << 1);
 }
 
 static void UART_write(char data)
 {
-    while (!(UCSR1A & (1 << UDRE1)));
+    while (!(UCSR1A & (1 << 5)));
     UDR1 = data;
 }
 
